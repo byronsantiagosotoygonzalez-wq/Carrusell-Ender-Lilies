@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrusell</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Contenedor principal
+     Carrusell sera nuestro marco; tiene un ancho fijo y 
+     overlow:hidden en css para que solo se vea una
+     pese a que todas esten una al lado de otra -->
+    <div class="carrusell" id="carrusell">
+
+        <div class="carrusell_track" id="carrusell-track">
+            <div class="carrusell_slide"><img src="Ender lilies.jpg" alt="Ender lilies 1"></div>
+            <div class="carrusell_slide"><img src="Ender lilies2.jpg" alt="Ender lilies 2"></div>
+            <div class="carrusell_slide"><img src="Ender lilies 3.jpeg" alt="Ender lilies 3"></div>
+            <div class="carrusell_slide"><img src="Ender lilies 4.jpg" alt="Ender lilies 4"></div>
+            <div class="carrusell_slide"><img src="Ender lilies 5.jpg" alt="Ender lilies 5"></div>
+        </div>
+        <button class="carrusell_flecha flecha_izq" id="btn-prev" aria-label="Imagen anterior">&#10094;</button>
+        <button class="carrusell_flecha flecha_der" id="btn-next" aria-label="Siguiente imagen">&#10095;</button> 
+        <div class="carrusell_indicadores" id="carrusel-indicadores"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

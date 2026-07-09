@@ -1,0 +1,132 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: black;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.carrusell{
+    position: relative;
+    width: 430px;
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #111;
+    box-shadow: 0 10px 40px rgb(0, 0, 0, 0.5);
+    user-select: none;
+}
+
+.carrusell_track{
+    display: flex;
+    height: 100%;
+    transition: transform 0.45s ease;
+}
+
+.carrusell_slide{
+    width: 100%;
+    min-height: 100%;
+    height: 100%;
+    flex-shrink: 0;
+}
+
+.carrusell_slide img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+}
+
+.carrusell_flecha{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.85);
+    color: #111;
+    font-size: 16px;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: background 0.2s ease, transform 0.2s ease;
+    z-index: 2;
+}
+
+.carrusell_flecha:hover{
+    background: #ffffff;
+    transform: translateY(-50%) scale(1.08);
+}
+
+/* Foco visible para las personas que navegan usando teclado */
+.carrusell_flecha:focus-visible{
+    outline: 3px solid #4f9dff;
+    outline-offset: 2px;
+}
+
+.flecha_izq{
+    left: 12px;
+}
+
+.flecha_der{
+    right: 12px;
+}
+
+/* Indicadores */
+.carrusell_indicadores{
+    position: absolute;
+    bottom: 14px;
+    left: 0;
+    right: 0;
+
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+
+    z-index: 2;
+}
+
+/* Estilo base de cada puntito (el JS le agrega esta clase a cada
+<button> que crea dinámicamente)*/
+.carrusell_punto{
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.carrusell_punto:hover{
+    background: rgba(255, 255, 255, 0.5)
+}
+
+/* Esta clase la agrega/quita el JS para marcar cuál es la slide
+Activa en este momento (el puntito se pone blanco y más grande) */
+.carrusell_punto--activo{
+    background: #ffffff;
+    transform: scale(1.3);
+}
+
+@media (max-width: 480px){
+    .carrusell {
+        width: 92vw;
+    }
+}
